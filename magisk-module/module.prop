@@ -1,0 +1,6 @@
+id=tesapp_prop_spoof
+name=TesApp ro.* Spoof (Pixel 8)
+version=v1.0
+versionCode=1
+author=psv-testbench
+description=Spoofs ro.* build props to a real Pixel 8, cleans cpuinfo, and (Zygisk) hides goldfish/qemu file artifacts from com.psv.tesapp. Full emulator-signal bypass without Frida.

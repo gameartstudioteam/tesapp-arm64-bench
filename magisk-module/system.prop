@@ -1,0 +1,38 @@
+# Applied by Magisk (resetprop) at post-fs-data. Pixel 8 (shiba) build props.
+# Primary Build.* sources
+ro.product.brand=google
+ro.product.manufacturer=Google
+ro.product.model=Pixel 8
+ro.product.name=shiba
+ro.product.device=shiba
+ro.product.board=shiba
+ro.build.product=shiba
+ro.build.fingerprint=google/shiba/shiba:14/UQ1A.240205.004/11269751:user/release-keys
+ro.build.description=shiba-user 14 UQ1A.240205.004 11269751 release-keys
+ro.build.flavor=shiba-user
+ro.build.display.id=UQ1A.240205.004
+ro.build.tags=release-keys
+ro.build.type=user
+ro.build.characteristics=nosdcard
+
+# Partition-qualified variants (Build.* walks these with partition precedence)
+ro.product.system.brand=google
+ro.product.system.manufacturer=Google
+ro.product.system.model=Pixel 8
+ro.product.system.name=shiba
+ro.product.system.device=shiba
+ro.product.vendor.brand=google
+ro.product.vendor.manufacturer=Google
+ro.product.vendor.model=Pixel 8
+ro.product.vendor.name=shiba
+ro.product.vendor.device=shiba
+ro.product.odm.brand=google
+ro.product.odm.manufacturer=Google
+ro.product.odm.model=Pixel 8
+ro.product.odm.device=shiba
+
+# NOTE: ro.hardware / ro.boot.hardware are NOT spoofed here. Setting them
+# pre-zygote makes Android load Pixel HALs (gralloc/EGL) absent on the emulator
+# -> zygote crash-loops, no boot. Build.HARDWARE / ro.hardware must instead be
+# spoofed per-app inside the Zygisk module (in-process), leaving the real
+# ranchu HALs intact for the system. See README / module.cpp.

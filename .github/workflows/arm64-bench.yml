@@ -1,0 +1,44 @@
+name: arm64-bench
+
+# ARM64 anti-emulator bypass bench on a real ARM host.
+# GitHub's macos-latest runner is Apple Silicon (arm64) => the arm64-v8a
+# emulator image runs natively (HVF-accelerated). No "QEMU2 on x86_64" PANIC.
+# Free, no minute cap for public repos. Trigger manually (Actions tab) or on push.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'ci_bench.sh'
+      - 'magisk-module/**'
+      - 'TesApp.apk'
+      - '.github/workflows/arm64-bench.yml'
+
+jobs:
+  bench:
+    runs-on: macos-latest        # Apple Silicon (arm64)
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Host arch (must be arm64)
+        run: |
+          uname -m
+          test "$(uname -m)" = "arm64" || { echo "::error::runner is not arm64"; exit 1; }
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Run arm64 rooted-emulator bench
+        run: bash ci_bench.sh
+
+      - name: Upload emulator log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: emulator-log
+          path: emulator.log
+          if-no-files-found: ignore
